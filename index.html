@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e2a3f">
+<meta name="color-scheme" content="light">
+<title>信号旗帖（Shingōkki-chō）— 旗で言葉を揚げる</title>
+<meta name="description" content="国際信号旗26枚で言葉を読み、揚げる帖。注文8件、今日の信号、旗帖（単独の意味つき）、自由掲揚。">
+<style>
+:root{
+  --navy:#0e2a3f; --sea:#14607a; --red:#b5342a; --yellow:#e8b93c;
+  --cloth:#f7f1e1; --paper:#fdfaf2; --ink:#1c2b33; --muted:#5a6b72;
+  --line:#d8cfb8; --ok:#1e7a4f; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cloth);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;
+  line-height:1.65;font-size:16px}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:12px 18px;z-index:10}
+.skip:focus{left:0;min-height:48px}
+header{background:var(--navy);color:#f3ecd9;padding:28px 20px 22px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:clamp(28px,6vw,42px);margin:0 0 4px;letter-spacing:.06em;font-weight:600}
+h1 .en{display:block;font-size:13px;letter-spacing:.28em;color:var(--yellow);font-family:inherit;margin-top:6px}
+.lead{margin:8px 0 0;color:#d9e4e6;max-width:36em}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-variant-numeric:tabular-nums}
+.stats b{color:var(--yellow);font-size:20px}
+main{padding:20px 0 48px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin:0 0 18px;box-shadow:0 1px 2px rgba(14,42,63,.08),0 8px 24px rgba(14,42,63,.06)}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:21px;margin:0 0 4px;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.order{text-align:left;background:#fff;border:1px solid var(--line);padding:12px 14px;display:flex;gap:10px;align-items:center}
+.order:hover:not(:disabled){border-color:var(--sea)}
+.order:disabled{opacity:.45;cursor:not-allowed}
+.order .no{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:22px;color:var(--sea);min-width:30px;text-align:center}
+.order .t{flex:1}.order .t small{display:block;color:var(--muted)}
+.order .stars{color:var(--yellow);letter-spacing:2px;font-size:15px;text-shadow:0 0 1px #8a6d1a}
+.order .stars .off{color:#d8cfb8;text-shadow:none}
+.hoist{background:linear-gradient(180deg,#dcebf0,#eef4f2);border:1px solid #bcd2da;border-radius:12px;
+  padding:18px 14px 14px;position:relative;overflow:hidden}
+.rope{height:3px;background:#8a7a52;border-radius:2px;margin:0 4px}
+.flags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding-top:10px;min-height:64px}
+.flag{display:inline-block;line-height:0}
+.flag svg{width:84px;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(14,42,63,.25))}
+@media (prefers-reduced-motion:no-preference){
+  .flags .flag{transform-origin:top left;animation:wave 2.6s ease-in-out infinite alternate}
+  .flags .flag:nth-child(2n){animation-delay:-.9s}.flags .flag:nth-child(3n){animation-delay:-1.7s}
+  @keyframes wave{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+}
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.slot{width:64px;height:52px;border:2px dashed #a9bfc8;border-radius:8px;display:grid;place-items:center;
+  background:rgba(255,255,255,.6);font-weight:700;color:var(--muted)}
+.slot.filled{border-style:solid;border-color:var(--sea);background:#fff}
+.slot .flag svg{width:56px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.choice{background:#fff;border:1.5px solid var(--line);font-size:18px;letter-spacing:.18em;font-weight:700;padding:10px}
+.choice:hover:not(:disabled){border-color:var(--sea)}
+.choice:disabled{opacity:.4;cursor:not-allowed}
+.choice.wrong{border-color:var(--red);color:var(--red)}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:14px}
+.tray button{background:#fff;border:1px solid var(--line);padding:8px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tray button:hover{border-color:var(--sea)}
+.tray .flag svg{width:56px}
+.tray .lab{font-size:13px;font-weight:700;letter-spacing:.08em}
+.tray .lab.hidden-lab{visibility:hidden}
+.feedback{min-height:28px;margin:12px 0 0;font-weight:700}
+.feedback.ok{color:var(--ok)} .feedback.ng{color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);padding:10px 20px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn:hover{filter:brightness(1.15)}
+.scene{font-size:17px;margin:0 0 12px}
+.scene b{letter-spacing:.14em}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.book button{background:#fff;border:1px solid var(--line);padding:8px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.book button[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.book .flag svg{width:56px}
+.book .lab{font-size:13px;font-weight:700}
+.book .mastered{position:absolute;top:2px;right:6px;color:var(--ok);font-size:13px;font-weight:700}
+.detail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;min-height:56px}
+.detail .name{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:19px}
+input[type=text]{font:inherit;font-size:16px;padding:12px 14px;min-height:48px;width:100%;
+  border:1.5px solid var(--line);border-radius:10px;background:#fff;letter-spacing:.2em;text-transform:uppercase}
+.free-flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:8px}
+.free-flags .flag svg{width:64px}
+.free-flags .gap{width:26px}
+footer{color:var(--muted);font-size:13px;padding:0 0 40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header>
+  <div class="wrap">
+    <h1>信号旗帖<span class="en">SHINGŌKKI-CHŌ — HOIST THE WORD</span></h1>
+    <p class="lead">船は旗で話します。国際信号旗は26枚、1枚で1文字。旗の並びを読んで、言葉を旗で揚げて、旗帖を集めましょう。1枚だけ揚げれば、それ自体が「援助が必要」「人が落ちた」といった信号にもなります。</p>
+    <div class="stats" aria-label="記録">
+      <span>位 <b id="rank">見習い信号手</b></span>
+      <span>星 <b id="starTotal">0</b> / 24</span>
+      <span>覚えた旗 <b id="masteredTotal">0</b> / 26</span>
+      <span>今日の信号 連続 <b id="streak">0</b> 日</span>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section aria-labelledby="ordersTitle">
+    <h2 id="ordersTitle">注文</h2>
+    <p class="sub">読む注文と揚げる注文が交互に来ます。間違いが少ないほど星が増え、次の注文が開きます。</p>
+    <div class="orders" id="orders"></div>
+  </section>
+
+  <section id="playSection" aria-labelledby="playTitle" hidden>
+    <h2 id="playTitle">注文</h2>
+    <p class="scene" id="scene"></p>
+    <div class="hoist" aria-label="掲揚中の旗">
+      <div class="rope" aria-hidden="true"></div>
+      <div class="flags" id="hoistFlags"></div>
+    </div>
+    <div class="slots" id="slots" aria-label="揚げる枠"></div>
+    <div class="choices" id="choices"></div>
+    <div class="tray" id="tray" aria-label="旗の棚"></div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button class="btn ghost" id="hintBtn" type="button">手がかり</button>
+      <button class="btn" id="nextBtn" type="button" hidden>次の注文へ</button>
+      <button class="btn ghost" id="closeBtn" type="button">注文を閉じる</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="dailyTitle">
+    <h2 id="dailyTitle">今日の信号</h2>
+    <p class="sub">日付で決まる1日1語。読めたら連続日数が伸びます。</p>
+    <button class="btn" id="dailyBtn" type="button">今日の信号を読む</button>
+    <span id="dailyState" role="status"></span>
+  </section>
+
+  <section aria-labelledby="freeTitle">
+    <h2 id="freeTitle">自由掲揚</h2>
+    <p class="sub">英字を打つと、その場で旗に変わります。船名や名前を揚げてみてください。</p>
+    <label for="freeInput">揚げたい言葉（A–Z、空白可）</label>
+    <input type="text" id="freeInput" maxlength="24" placeholder="例: VOYAGE" autocomplete="off">
+    <div class="free-flags" id="freeFlags" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="bookTitle">
+    <h2 id="bookTitle">旗帖</h2>
+    <p class="sub">26枚の一覧。押すと、その旗を1枚だけ揚げたときの意味が出ます。注文で正しく使えた旗には ✓ が付きます。</p>
+    <div class="book" id="book"></div>
+    <div class="detail" id="detail" aria-live="polite">旗を選んでください。</div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>旗の図案と単独の意味は国際信号書（ICS）の要約です。実際の航海では最新の信号書と海事法規に従ってください。記録はこのブラウザに保存されます。</p>
+  <p><a href="https://studysaltmuse.github.io/">工房へ戻る</a></p>
+</footer>
+
+<script>
+"use strict";
+/* ---------- 旗の定義 ---------- */
+var C={W:"#f7f3e8",B:"#1d4e89",R:"#b5342a",Y:"#e8b93c",K:"#22262a"};
+/* pattern: [種類, 色...]  v=縦分割 h=横分割 q=四分割 cross/saltire/diamond/disc/square/checker/diag/dstripes/tri */
+var FLAGS={
+A:{name:"Alfa",pat:["v","W","B"],tail:1,mean:"潜水夫が下にいる。徐行して十分離れよ"},
+B:{name:"Bravo",pat:["solid","R"],tail:1,mean:"危険物を積み下ろし中、または運搬中"},
+C:{name:"Charlie",pat:["h","B","W","R","W","B"],mean:"はい（肯定）"},
+D:{name:"Delta",pat:["h2","Y","B","Y"],mean:"操船が困難。離れよ"},
+E:{name:"Echo",pat:["h","B","R"],mean:"右舷へ針路を変更中"},
+F:{name:"Foxtrot",pat:["diamond","W","R"],mean:"故障中。連絡せよ"},
+G:{name:"Golf",pat:["v","Y","B","Y","B","Y","B"],mean:"水先案内人が必要"},
+H:{name:"Hotel",pat:["v","W","R"],mean:"水先案内人が乗船中"},
+I:{name:"India",pat:["disc","Y","K"],mean:"左舷へ針路を変更中"},
+J:{name:"Juliett",pat:["h2","B","W","B"],mean:"火災、または危険物の漏れ。離れよ"},
+K:{name:"Kilo",pat:["v","Y","B"],mean:"連絡したい"},
+L:{name:"Lima",pat:["q","Y","K","K","Y"],mean:"直ちに停船せよ"},
+M:{name:"Mike",pat:["saltire","W","B"],mean:"本船は停船中"},
+N:{name:"November",pat:["checker","B","W"],mean:"いいえ（否定）"},
+O:{name:"Oscar",pat:["diag","R","Y"],mean:"人が海に落ちた"},
+P:{name:"Papa",pat:["square","B","W"],mean:"出港する。全員帰船せよ"},
+Q:{name:"Quebec",pat:["solid","Y"],mean:"検疫の許可を願い出る"},
+R:{name:"Romeo",pat:["cross","R","Y"],mean:"単独の意味は定められていない"},
+S:{name:"Sierra",pat:["square","W","B"],mean:"機関を後進にかけている"},
+T:{name:"Tango",pat:["v","R","W","B"],mean:"2隻で曳網中。離れよ"},
+U:{name:"Uniform",pat:["q","R","W","W","R"],mean:"危険に向かっている"},
+V:{name:"Victor",pat:["saltire","W","R"],mean:"援助が必要"},
+W:{name:"Whiskey",pat:["nest","B","W","R"],mean:"医療援助が必要"},
+X:{name:"Xray",pat:["cross","W","B"],mean:"作業をやめて、私の信号に注意せよ"},
+Y:{name:"Yankee",pat:["dstripes","R","Y"],mean:"錨が走っている（走錨中）"},
+Z:{name:"Zulu",pat:["tri","Y","K","R","B"],mean:"曳船が必要"}
+};
+var LETTERS=Object.keys(FLAGS).sort();
+
+function flagSVG(letter){
+  var f=FLAGS[letter],p=f.pat,kind=p[0],a=p.slice(1).map(function(c){return C[c];});
+  var W=60,H=40,s="";
+  var clipId="c"+letter+Math.random().toString(36).slice(2,7);
+  var outline=f.tail?"M0 0 H"+W+" L"+(W-14)+" "+(H/2)+" L"+W+" "+H+" H0 Z":"M0 0 H"+W+" V"+H+" H0 Z";
+  function rect(x,y,w,h,fill){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';}
+  if(kind==="solid"){s=rect(0,0,W,H,a[0]);}
+  else if(kind==="v"){var n=a.length;a.forEach(function(c,i){s+=rect(W*i/n,0,W/n+0.5,H,c);});}
+  else if(kind==="h"){var n2=a.length;a.forEach(function(c,i){s+=rect(0,H*i/n2,W,H/n2+0.5,c);});}
+  else if(kind==="h2"){s=rect(0,0,W,H/4,a[0])+rect(0,H/4,W,H/2,a[1])+rect(0,3*H/4,W,H/4+0.5,a[2]);}
+  else if(kind==="q"){s=rect(0,0,W/2,H/2,a[0])+rect(W/2,0,W/2,H/2,a[1])+rect(0,H/2,W/2,H/2,a[2])+rect(W/2,H/2,W/2,H/2,a[3]);}
+  else if(kind==="checker"){for(var r=0;r<4;r++)for(var c2=0;c2<4;c2++)s+=rect(W*c2/4,H*r/4,W/4+0.5,H/4+0.5,(r+c2)%2?a[1]:a[0]);}
+  else if(kind==="cross"){s=rect(0,0,W,H,a[0])+rect(W/2-5,0,10,H,a[1])+rect(0,H/2-5,W,10,a[1]);}
+  else if(kind==="saltire"){s=rect(0,0,W,H,a[0])+'<path d="M0 0 L'+W+' '+H+' M'+W+' 0 L0 '+H+'" stroke="'+a[1]+'" stroke-width="9"/>';}
+  else if(kind==="diamond"){s=rect(0,0,W,H,a[0])+'<path d="M'+(W/2)+' 2 L'+(W-4)+' '+(H/2)+' L'+(W/2)+' '+(H-2)+' L4 '+(H/2)+' Z" fill="'+a[1]+'"/>';}
+  else if(kind==="disc"){s=rect(0,0,W,H,a[0])+'<circle cx="'+(W/2)+'" cy="'+(H/2)+'" r="11" fill="'+a[1]+'"/>';}
+  else if(kind==="square"){s=rect(0,0,W,H,a[0])+rect(W/2-10,H/2-10,20,20,a[1]);}
+  else if(kind==="nest"){s=rect(0,0,W,H,a[0])+rect(9,6,W-18,H-12,a[1])+rect(19,13,W-38,H-26,a[2]);}
+  else if(kind==="diag"){s='<path d="M0 0 H'+W+' L0 '+H+' Z" fill="'+a[0]+'"/><path d="M'+W+' 0 V'+H+' H0 Z" fill="'+a[1]+'"/>';}
+  else if(kind==="dstripes"){s=rect(0,0,W,H,a[1]);
+    for(var i=-2;i<4;i++){var x=i*20;s+='<path d="M'+x+' '+H+' L'+(x+40)+' 0 L'+(x+50)+' 0 L'+(x+10)+' '+H+' Z" fill="'+a[0]+'"/>';}}
+  else if(kind==="tri"){var cx=W/2,cy=H/2;
+    s='<path d="M0 0 H'+W+' L'+cx+' '+cy+' Z" fill="'+a[0]+'"/>'
+     +'<path d="M0 0 L'+cx+' '+cy+' L0 '+H+' Z" fill="'+a[1]+'"/>'
+     +'<path d="M'+W+' 0 V'+H+' L'+cx+' '+cy+' Z" fill="'+a[2]+'"/>'
+     +'<path d="M0 '+H+' H'+W+' L'+cx+' '+cy+' Z" fill="'+a[3]+'"/>';}
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+letter+' '+f.name+'の旗">'
+    +'<defs><clipPath id="'+clipId+'"><path d="'+outline+'"/></clipPath></defs>'
+    +'<g clip-path="url(#'+clipId+')">'+s+'</g>'
+    +'<path d="'+outline+'" fill="none" stroke="rgba(14,42,63,.35)"/></svg>';
+}
+function flagHTML(letter){return '<span class="flag">'+flagSVG(letter)+'</span>';}
+
+/* ---------- 注文 ---------- */
+var ORDERS=[
+ {mode:"read", word:"SEA",    scene:"朝の港。沖の船が3枚揚げています。何と言っていますか。", choices:["SEA","SUN","SKY","SAY"]},
+ {mode:"hoist",word:"WIND",   scene:"風が強まってきました。「WIND（風）」と揚げて知らせましょう。", labels:true},
+ {mode:"read", word:"SAIL",   scene:"帆を張った船が近づきます。掲揚を読んでください。", choices:["SAIL","TAIL","SALE","FAIL"]},
+ {mode:"hoist",word:"WAVE",   scene:"うねりが入ってきました。「WAVE（波）」を揚げましょう。", labels:true},
+ {mode:"read", word:"STORM",  scene:"空が暗くなりました。警告の掲揚です。", choices:["STORM","STORE","STORY","STEAM"]},
+ {mode:"hoist",word:"HARBOR", scene:"入港の合図。「HARBOR（港）」を、文字なしの旗棚から揚げましょう。", labels:false},
+ {mode:"read", word:"ANCHOR", scene:"錨地の船からの掲揚。読み取ってください。", choices:["ANCHOR","AUTHOR","ANSWER","ANGLER"]},
+ {mode:"hoist",word:"SIGNAL", scene:"最後の注文。「SIGNAL（信号）」を文字なしで揚げ切れば一人前です。", labels:false}
+];
+var DAILY_WORDS=["TIDE","MOON","STAR","FISH","BOAT","WIND","WAVE","SAIL","PORT","MIST","RAIN","SNOW","DAWN","DUSK","REEF","KEEL","MAST","DECK","HULL","GALE"];
+
+/* ---------- 保存 ---------- */
+var KEY="shingokki-cho-v1";
+function sanitize(raw){
+  var st={stars:{},mastered:{},dailyDone:"",streak:0,lastDaily:""};
+  if(!raw||typeof raw!=="object")return st;
+  if(raw.stars&&typeof raw.stars==="object")for(var i=0;i<ORDERS.length;i++){
+    var v=raw.stars[i]; if(typeof v==="number"&&isFinite(v))st.stars[i]=Math.max(0,Math.min(3,Math.floor(v)));}
+  if(raw.mastered&&typeof raw.mastered==="object")LETTERS.forEach(function(L){
+    var v=raw.mastered[L]; if(typeof v==="number"&&isFinite(v)&&v>0)st.mastered[L]=Math.min(999,Math.floor(v));});
+  if(typeof raw.dailyDone==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(raw.dailyDone))st.dailyDone=raw.dailyDone;
+  if(typeof raw.lastDaily==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(raw.lastDaily))st.lastDaily=raw.lastDaily;
+  if(typeof raw.streak==="number"&&isFinite(raw.streak))st.streak=Math.max(0,Math.min(9999,Math.floor(raw.streak)));
+  return st;
+}
+function load(){try{return sanitize(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(e){return sanitize(null);}}
+var state=load();
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));return true;}
+  catch(e){setFeedback("記録を保存できませんでした。ブラウザの保存容量を確認してください。","ng");return false;}
+}
+
+/* ---------- 画面 ---------- */
+var $=function(id){return document.getElementById(id);};
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function starHTML(n){var s="";for(var i=0;i<3;i++)s+=i<n?"★":'<span class="off">★</span>';return s;}
+function rankOf(total){
+  if(total>=24)return"信号旗帖の主"; if(total>=18)return"上級信号手";
+  if(total>=12)return"信号手"; if(total>=6)return"二等信号手";
+  if(total>=1)return"見習い信号手"; return"見習い信号手";
+}
+function renderStats(){
+  var total=0;for(var k in state.stars)total+=state.stars[k];
+  $("starTotal").textContent=total;
+  $("rank").textContent=rankOf(total);
+  $("masteredTotal").textContent=LETTERS.filter(function(L){return state.mastered[L];}).length;
+  $("streak").textContent=state.streak;
+  var today=todayStr();
+  $("dailyState").textContent=state.dailyDone===today?"　今日の分は読み終えています。":"";
+}
+function unlocked(i){return i===0||(state.stars[i-1]||0)>0;}
+function renderOrders(){
+  $("orders").innerHTML=ORDERS.map(function(o,i){
+    var un=unlocked(i),st=state.stars[i]||0;
+    return '<button type="button" class="order" data-order="'+i+'" '+(un?"":"disabled")+'>'
+      +'<span class="no">'+(i+1)+'</span><span class="t">'
+      +(o.mode==="read"?"読む":"揚げる")+"・"+o.word.length+"文字"
+      +"<small>"+(un?esc(o.scene.slice(0,26))+"…":"前の注文を終えると開きます")+"</small></span>"
+      +'<span class="stars" aria-label="星'+st+'つ">'+starHTML(st)+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("orders").querySelectorAll("[data-order]"),function(btn){
+    btn.addEventListener("click",function(){startOrder(Number(btn.getAttribute("data-order")));});
+  });
+}
+function renderBook(){
+  $("book").innerHTML=LETTERS.map(function(L){
+    return '<button type="button" data-flag="'+L+'" aria-pressed="false" aria-label="'+L+" "+FLAGS[L].name+'">'
+      +(state.mastered[L]?'<span class="mastered" aria-hidden="true">✓</span>':"")
+      +flagHTML(L)+'<span class="lab">'+L+" "+FLAGS[L].name+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("book").querySelectorAll("[data-flag]"),function(btn){
+    btn.addEventListener("click",function(){
+      Array.prototype.forEach.call($("book").querySelectorAll("[data-flag]"),function(b){b.setAttribute("aria-pressed","false");});
+      btn.setAttribute("aria-pressed","true");
+      var L=btn.getAttribute("data-flag");
+      $("detail").innerHTML='<span class="name">'+L+" — "+FLAGS[L].name+"</span><br>1枚だけ揚げると:「"+esc(FLAGS[L].mean)+"」"
+        +(state.mastered[L]?"<br>注文で正しく使えた回数: "+state.mastered[L]:"");
+    });
+  });
+}
+function setFeedback(msg,cls){var f=$("feedback");f.textContent=msg;f.className="feedback "+(cls||"");}
+
+/* ---------- 遊び ---------- */
+var cur=null; /* {kind:'order'|'daily', index, word, mode, mistakes, hintUsed, pos, labels} */
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dailyWord(){
+  var t=todayStr(),seed=0;for(var i=0;i<t.length;i++)seed=(seed*31+t.charCodeAt(i))>>>0;
+  return DAILY_WORDS[seed%DAILY_WORDS.length];
+}
+function startOrder(i){
+  var o=ORDERS[i];
+  cur={kind:"order",index:i,word:o.word,mode:o.mode,mistakes:0,hintUsed:false,pos:0,labels:o.labels!==false,choices:o.choices||null};
+  $("playTitle").textContent="注文 "+(i+1)+"（"+(o.mode==="read"?"読む":"揚げる")+"）";
+  $("scene").textContent=o.scene;
+  setupPlay();
+}
+function startDaily(){
+  var word=dailyWord();
+  var others=DAILY_WORDS.filter(function(w){return w!==word;});
+  var seed=0,t=todayStr();for(var i=0;i<t.length;i++)seed=(seed*17+t.charCodeAt(i))>>>0;
+  var choices=[word,others[seed%others.length],others[(seed+7)%others.length],others[(seed+13)%others.length]];
+  choices.sort(function(a,b){return ((a.charCodeAt(0)*7+seed)%13)-((b.charCodeAt(0)*7+seed)%13);});
+  cur={kind:"daily",index:-1,word:word,mode:"read",mistakes:0,hintUsed:false,pos:0,labels:true,choices:choices};
+  $("playTitle").textContent="今日の信号";
+  $("scene").textContent="今朝の掲揚です。4文字の言葉を読んでください。";
+  setupPlay();
+}
+function setupPlay(){
+  $("playSection").hidden=false;
+  $("nextBtn").hidden=true;
+  $("hintBtn").hidden=false;
+  setFeedback("");
+  if(cur.mode==="read"){
+    $("hoistFlags").innerHTML=cur.word.split("").map(flagHTML).join("");
+    $("slots").innerHTML="";$("tray").innerHTML="";
+    $("choices").innerHTML=cur.choices.map(function(w){
+      return '<button type="button" class="choice" data-word="'+w+'">'+w+"</button>";}).join("");
+    Array.prototype.forEach.call($("choices").querySelectorAll(".choice"),function(btn){
+      btn.addEventListener("click",function(){answerRead(btn);});
+    });
+  }else{
+    $("hoistFlags").innerHTML="";
+    $("choices").innerHTML="";
+    renderSlots();
+    $("tray").innerHTML=LETTERS.map(function(L){
+      return '<button type="button" data-letter="'+L+'" aria-label="'+(cur.labels?L+" "+FLAGS[L].name:"旗")+'">'
+        +flagHTML(L)+'<span class="lab'+(cur.labels?"":" hidden-lab")+'">'+L+"</span></button>";
+    }).join("");
+    Array.prototype.forEach.call($("tray").querySelectorAll("[data-letter]"),function(btn){
+      btn.addEventListener("click",function(){answerHoist(btn.getAttribute("data-letter"));});
+    });
+  }
+  $("playSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderSlots(){
+  $("slots").innerHTML=cur.word.split("").map(function(ch,i){
+    return i<cur.pos?'<span class="slot filled">'+flagHTML(ch)+"</span>"
+      :'<span class="slot" aria-label="未掲揚">'+(i+1)+"</span>";
+  }).join("");
+  $("hoistFlags").innerHTML=cur.word.slice(0,cur.pos).split("").map(flagHTML).join("");
+}
+function answerRead(btn){
+  if(!cur||cur.done)return;
+  var w=btn.getAttribute("data-word");
+  if(w===cur.word){finish();}
+  else{
+    cur.mistakes++;btn.disabled=true;btn.classList.add("wrong");
+    var first=cur.word[0];
+    setFeedback("違います。最初の旗は "+first+"（"+FLAGS[first].name+"）。旗帖で確かめてみましょう。","ng");
+  }
+}
+function answerHoist(L){
+  if(!cur||cur.done)return;
+  var need=cur.word[cur.pos];
+  if(L===need){
+    cur.pos++;renderSlots();
+    if(cur.pos>=cur.word.length){finish();}
+    else setFeedback("揚がりました。あと "+(cur.word.length-cur.pos)+" 枚。","ok");
+  }else{
+    cur.mistakes++;
+    setFeedback("それは "+L+"（"+FLAGS[L].name+"）です。次に要るのは別の旗。","ng");
+  }
+}
+function finish(){
+  cur.done=true;
+  var stars=cur.mistakes===0?3:(cur.mistakes<=2?2:1);
+  if(cur.hintUsed)stars=Math.min(stars,2);
+  var seen={};
+  cur.word.split("").forEach(function(ch){if(!seen[ch]){seen[ch]=1;state.mastered[ch]=(state.mastered[ch]||0)+1;}});
+  var msg="";
+  if(cur.kind==="order"){
+    var prev=state.stars[cur.index]||0;
+    if(stars>prev)state.stars[cur.index]=stars;
+    msg="「"+cur.word+"」、読み取れました。星"+stars+"つ"+(stars>prev?"（記録更新）":"")+"。";
+    if(cur.index+1<ORDERS.length)$("nextBtn").hidden=false;
+  }else{
+    var today=todayStr();
+    if(state.dailyDone!==today){
+      var y=new Date();y.setDate(y.getDate()-1);
+      state.streak=(state.lastDaily===todayStr(y))?state.streak+1:1;
+      state.lastDaily=today;state.dailyDone=today;
+    }
+    msg="今日の信号は「"+cur.word+"」。連続 "+state.streak+" 日です。";
+  }
+  save();renderStats();renderOrders();renderBook();
+  setFeedback(msg,"ok");
+  $("hintBtn").hidden=true;
+}
+$("hintBtn").addEventListener("click",function(){
+  if(!cur||cur.done)return;
+  cur.hintUsed=true;
+  if(cur.mode==="read"){
+    var L=cur.word[0];
+    setFeedback("手がかり: 最初の旗は "+L+"（"+FLAGS[L].name+"）、最後は "+cur.word[cur.word.length-1]+" です。（星は最大2つになります）","");
+  }else{
+    Array.prototype.forEach.call($("tray").querySelectorAll(".lab"),function(el){el.classList.remove("hidden-lab");});
+    var need=cur.word[cur.pos];
+    setFeedback("手がかり: 旗棚に文字を出しました。次は "+need+"（"+FLAGS[need].name+"）。（星は最大2つになります）","");
+  }
+});
+$("nextBtn").addEventListener("click",function(){if(cur&&cur.kind==="order")startOrder(cur.index+1);});
+$("closeBtn").addEventListener("click",function(){$("playSection").hidden=true;cur=null;});
+$("dailyBtn").addEventListener("click",startDaily);
+
+/* ---------- 自由掲揚 ---------- */
+$("freeInput").addEventListener("input",function(e){
+  var v=e.target.value.toUpperCase().replace(/[^A-Z ]/g,"").slice(0,24);
+  if(v!==e.target.value)e.target.value=v;
+  $("freeFlags").innerHTML=v.split("").map(function(ch){
+    return ch===" "?'<span class="gap"></span>':flagHTML(ch);
+  }).join("");
+});
+
+renderStats();renderOrders();renderBook();
+</script>
+<script src="https://studysaltmuse.github.io/rating.js" defer></script>
+</body>
+</html>
